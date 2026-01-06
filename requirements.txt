@@ -1,0 +1,4 @@
+Django==5.0
+openai==1.58.1
+python-decouple==3.8
+gunicorn==21.2.0

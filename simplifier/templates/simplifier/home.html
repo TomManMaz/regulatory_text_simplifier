@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Regulatory Text Simplifier</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(135deg, #020022 0%, #184c06 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        h1 {
+            color: #229302;
+            margin-bottom: 10px;
+            font-size: 32px;
+        }
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+        textarea {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            font-family: inherit;
+            resize: vertical;
+            min-height: 150px;
+            margin-bottom: 15px;
+        }
+        textarea:focus {
+            outline: none;
+            border-color: #229302;
+        }
+        button {
+            background: #229302;
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        button:hover {
+            background: #184c06;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(34, 147, 2, 0.4);
+        }
+        .result {
+            margin-top: 30px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid #229302;
+        }
+        .result h3 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+        .result p {
+            color: #555;
+            line-height: 1.6;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Regulatory Text Simplifier</h1>
+        <p class="subtitle">AI-powered tool for simplifying complex regulatory text</p>
+
+        <form method="POST">
+            {% csrf_token %}
+            <label for="regulatory_text">Paste your complex regulatory text below:</label>
+            <textarea
+                name="regulatory_text"
+                id="regulatory_text"
+                placeholder="Example: 'Pursuant to Article 5(1)(a) of Regulation (EU) 2016/679, processing of personal data shall be lawful only if and to the extent that at least one of the following applies...'"
+                required>{{ original_text }}</textarea>
+            <button type="submit">Simplify with AI</button>
+        </form>
+
+        {% if simplified_text %}
+        <div class="result">
+            <h3>Simplified Version:</h3>
+            <p>{{ simplified_text }}</p>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
